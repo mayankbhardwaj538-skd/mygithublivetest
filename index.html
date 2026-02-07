@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love You Ananya</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: white; 
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+        
+        /* Hearts & Roses - Continuous Falling (EXCEPT PAGE 1) */
+        .heart, .rose {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        
+        .heart {
+            color: #8B0000;
+            font-size: 20px;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .rose {
+            width: 20px;
+            height: 20px;
+            background: #8B0000;
+            border-radius: 50% 0 70% 40%;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(0.8); opacity: 0; }
+        }
+        
+        /* Page Styles */
+        .page { 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Buttons - DARK RED */
+        .surprise-btn {
+            font-size: 2.8rem; padding: 25px 50px; background: rgba(255,255,255,0.9);
+            border: 5px solid #8B0000; color: #8B0000; border-radius: 60px;
+            cursor: pointer; font-weight: bold; text-transform: uppercase;
+            letter-spacing: 3px; transition: all 0.4s; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px); box-shadow: 0 15px 40px rgba(139,0,0,0.3);
+        }
+        .surprise-btn:hover { 
+            background: #8B0000; color: white; 
+            transform: scale(1.1) rotate(2deg); 
+            box-shadow: 0 20px 50px rgba(139,0,0,0.5); 
+        }
+        
+        .small-btn { 
+            font-size: 1.2rem; padding: 12px 25px; margin-top: 20px; 
+            position: relative; z-index: 20;
+            border: 4px solid #8B0000;
+        }
+        
+        /* Moving Tease Button - DARK RED + 6 CLICKS */
+        .tease-btn {
+            position: absolute !important;
+            background: #A52A2A !important;
+            color: white !important;
+            border: 3px solid white !important;
+            animation: bounce 0.6s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+            border-radius: 25px !important;
+        }
+        
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        /* Border "I LOVE YOU ANANYA" - DARK RED */
+        .border-container {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 5;
+        }
+        .top-border, .bottom-border, .left-border, .right-border {
+            position: absolute; background: linear-gradient(90deg, #8B0000 0%, #DC143C 50%, #8B0000 100%);
+            height: 60px; font-size: 1.4rem; color: white; font-weight: bold; display: flex;
+            align-items: center; justify-content: center; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 1px; box-shadow: 0 4px 15px rgba(139,0,0,0.4);
+        }
+        .top-border, .bottom-border { width: 100%; height: 60px; }
+        .left-border, .right-border { width: 60px; height: calc(100vh - 120px); top: 60px; writing-mode: vertical-rl; }
+        .top-border { top: 0; }
+        .bottom-border { bottom: 0; }
+        .left-border { left: 0; }
+        .right-border { right: 0; }
+        
+        /* Center Messages - DARK RED */
+        .center-message { text-align: center; z-index: 20; animation: heartbeat 2s ease-in-out infinite; }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .happy-rose { 
+            color: #8B0000; 
+            font-size: 4rem; font-weight: bold; margin-bottom: 30px; 
+            text-shadow: 3px 3px 8px rgba(139,0,0,0.4); 
+            line-height: 1.2; 
+        }
+        .my-love { font-size: 3rem; margin-bottom: 20px; }
+        
+        /* Hidden Twerk Text - DARK RED */
+        .twerk-text {
+            position: fixed; bottom: 20px; right: 20px; color: #DC143C; font-size: 0.8rem;
+            font-style: italic; opacity: 0.7; z-index: 15;
+        }
+        
+        /* Page 3 Teasing Image */
+        .teasing-image { max-width: 400px; max-height: 300px; border-radius: 20px; box-shadow: 0 15px 40px rgba(139,0,0,0.4); }
+        
+        /* Page 4 Love Letter */
+        .love-letter {
+            max-width: 700px; max-height: 80vh; padding: 30px; background: rgba(255,255,255,0.95);
+            border-radius: 20px; box-shadow: 0 20px 60px rgba(139,0,0,0.3); overflow-y: auto;
+            font-size: 1.1rem; line-height: 1.6; color: #333; text-align: justify;
+            backdrop-filter: blur(10px);
+        }
+        .love-letter h2 { color: #8B0000; text-align: center; margin-bottom: 20px; font-size: 1.8rem; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .happy-rose { font-size: 2.8rem; } .my-love { font-size: 2rem; }
+            .top-border, .bottom-border, .left-border, .right-border { font-size: 1rem; height: 45px; }
+            .left-border, .right-border { height: calc(100vh - 90px); }
+            .surprise-btn { font-size: 2rem; padding: 20px 40px; }
+            .love-letter { font-size: 1rem; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Continuous Hearts & Roses -->
+    <div id="hearts-container"></div>
+    
+    <!-- Page 1: NO PETALS + Naughty Button -->
+    <div class="page page1" id="page1">
+        <button class="surprise-btn" onclick="goToPage2()">press for my pp 😛</button>
+    </div>
+    
+    <!-- Page 2: Happy Rose Day -->
+    <div class="page page2" id="page2" style="display: none;">
+        <div class="border-container">
+            <div class="top-border">I LOVE YOU ANANYA ♥ ♥ ♥</div>
+            <div class="bottom-border">I LOVE YOU ANANYA ♥ ♥ ♥</div>
+            <div class="left-border">I LOVE YOU</div>
+            <div class="right-border">I LOVE YOU</div>
+        </div>
+        <div class="center-message">
+            <div class="happy-rose">HAPPY ROSE DAY</div>
+            <div class="happy-rose my-love">TO MY LOVE</div>
+            <button class="surprise-btn small-btn" onclick="goToPage3()">Click for Another Surprise</button>
+        </div>
+        <div class="twerk-text">keep sending me your twerks 😉</div>
+    </div>
+    
+    <!-- Page 3: Teasing Image + 6-Click Tease Button -->
+    <div class="page page3" id="page3" style="display: none;">
+        <div class="border-container">
+            <div class="top-border">I LOVE YOU ANANYA ♥ ♥ ♥</div>
+            <div class="bottom-border">I LOVE YOU ANANYA ♥ ♥ ♥</div>
+            <div class="left-border">I LOVE YOU</div>
+            <div class="right-border">I LOVE YOU</div>
+        </div>
+        <img src="https://thumbs.dreamstime.com/b/teasing-24746537.jpg" alt="Teasing" class="teasing-image">
+        <button class="surprise-btn small-btn tease-btn" id="teaseBtn" onclick="handleTeaseClick()">click karo na ANNI</button>
+    </div>
+    
+    <!-- Page 4: Love Letter with Hearts & Dark Red Roses -->
+    <div class="page page4" id="page4" style="display: none; padding: 20px;">
+        <div class="border-container">
+            <div class="top-border">I LOVE YOU ANANYA ♥ ♥ ♥</div>
+            <div class="bottom-border">I LOVE YOU ANANYA ♥ ♥ ♥</div>
+            <div class="left-border">I LOVE YOU</div>
+            <div class="right-border">I LOVE YOU</div>
+        </div>
+        <div class="love-letter">
+            <h2>मेरी जान के नाम ❤️</h2>
+            <p>Jab se meri life mein aayi ho, roz Bhagwan ji ko thank you bolta hoon ki bhai, tune meri jaan bhej di. Please yaar, kabhi mat jaana. Tu meri sabse precious, meri world hai. 😭🥺🫀🧿 Koi nahi itna valuable, kabhi hurt nahi karunga tujhe, kabhi kisi aur ladki ki taraf nahi dekhunga. Tu meri ho, bas meri. Job lagunga, shaadi karenge, bache honge, mast settle ho jayenge. Tu 24/7 mere mind pe hai, tera trust kabhi nahi todunga, my babe. Tu best thing hai jo mujhe hui, aur no matter what, har situation mein tere saath rahunga. Kyunki tune mujhe the way I am choose kiya, mere saare flaws accept kiye. Yeh chhoti baat nahi, yeh sabse matter karta hai mujhe. Teri acceptance, tera nature, teri truthful soul, hamesha mere saath rehna, chhoti si inconvenience pe bhi sorry bolna. Tu itni so so so so special hai, na baba, explain hi nahi kar sakta. Tum meri jaan ho, hamesha rahogi. Always and forever love. ❤️🧿🌍😘 I love you.</p>
+            <p>Aur tu? Bhoot sundar, body wise toh kisi ka jawab nahi. Bete, rasmalai ki tarah kha jau mann karta hai! Nature wise toh uff, taareefen kam pad jayengi. Nazar na lage meri bandi ko kisi ki, thu thu thu! 😘😘 Itni sundar ladki mili, jo main Bhagwan se maangta tha sab mil gaya. Tu mere prayers ka natija hai. Hum mile nahi, God ne humein unite kiya. I love you my baby, my love, my world, my everything.</p>
+        </div>
+    </div>
+
+    <script>
+        let teaseClicks = 0;
+        const positions = [
+            '10% 20%', '80% 15%', '20% 70%', '90% 80%', '50% 40%', '30% 85%', '70% 30%'
+        ];
+        const teaseTexts = [
+            "click karo na ANNI",
+            "opps anni you missed", 
+            "awlelele nai hua click ?",
+            "chal last pakka 😂",
+            "chal or pareshan nai karunga 😂",
+            "bas abhi final wala 😍"
+        ];
+        
+        // Hearts & Dark Red Roses falling FOREVER (SKIP PAGE 1)
+        function createFallingObject() {
+            if (document.getElementById('page1').style.display !== 'none') return;
+            
+            const isPage4 = document.getElementById('page4').style.display !== 'none';
+            const obj = document.createElement('div');
+            
+            if (isPage4 && Math.random() < 0.5) {
+                if (Math.random() < 0.5) {
+                    obj.innerHTML = '♥';
+                    obj.className = 'heart';
+                } else {
+                    obj.className = 'rose';
+                }
+            } else {
+                obj.className = 'rose';
+            }
+            
+            obj.style.left = Math.random() * 100 + '%';
+            obj.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            document.getElementById('hearts-container').appendChild(obj);
+            setTimeout(() => obj.remove(), 7000);
+        }
+        setInterval(createFallingObject, 200);
+        
+        function goToPage2() { document.getElementById('page1').style.display = 'none'; document.getElementById('page2').style.display = 'flex'; }
+        function goToPage3() { document.getElementById('page2').style.display = 'none'; document.getElementById('page3').style.display = 'flex'; }
+        
+        function handleTeaseClick() {
+            teaseClicks++;
+            const btn = document.getElementById('teaseBtn');
+            
+            if (teaseClicks <= 6) {
+                // SHRINK + Move + NEW TEXT
+                const scale = 1 - ((teaseClicks-1) * 0.15);
+                btn.style.transform = `scale(${scale})`;
+                btn.style.fontSize = (16 - ((teaseClicks-1) * 2.2)) + 'px';
+                btn.style.padding = (12 - ((teaseClicks-1) * 1.5)) + 'px ' + (25 - ((teaseClicks-1) * 3)) + 'px';
+                btn.textContent = teaseTexts[teaseClicks-1];
+                
+                const pos = positions[(teaseClicks-1) % positions.length];
+                btn.style.top = pos.split(' ')[0];
+                btn.style.left = pos.split(' ')[1];
+            } 
+            
+            if (teaseClicks === 6) {
+                setTimeout(() => goToPage4(), 800); // Extra delay for final message
+            }
+        }
+        
+        function goToPage4() { 
+            document.getElementById('page3').style.display = 'none'; 
+            document.getElementById('page4').style.display = 'flex'; 
+        }
+    </script>
+</body>
+</html>
